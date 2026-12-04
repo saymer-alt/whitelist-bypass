@@ -12,7 +12,6 @@ require (
 	github.com/xtaci/kcp-go/v5 v5.6.72
 	golang.org/x/crypto v0.51.0
 	golang.org/x/mobile v0.0.0-20260508232728-bebd421c7fa8
-	golang.org/x/sys v0.45.0
 	rsc.io/qr v0.2.0
 )
 
@@ -21,12 +20,13 @@ require (
 	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/klauspost/compress v1.17.11 // indirect
 	github.com/refraction-networking/utls v1.8.2 // indirect
+	golang.org/x/sys v0.45.0 // indirect
 )
 
 require (
 	github.com/ajg/form v1.5.1 // indirect
 	github.com/docker/go-units v0.5.0 // indirect
-	github.com/go-chi/chi/v5 v5.2.1 // indirect
+	github.com/go-chi/chi/v5 v5.4.0 // indirect
 	github.com/go-chi/cors v1.2.1 // indirect
 	github.com/go-chi/render v1.0.3 // indirect
 	github.com/go-gost/relay v0.5.0 // indirect
@@ -60,5 +60,5 @@ require (
 	golang.org/x/tools v0.45.0 // indirect
 	golang.zx2c4.com/wintun v0.0.0-20230126152724-0fa3db229ce2 // indirect
 	golang.zx2c4.com/wireguard v0.0.0-20250521234502-f333402bd9cb // indirect
-	gvisor.dev/gvisor v0.0.0-20250523182742-eede7a881b20 // indirect
+	gvisor.dev/gvisor v0.0.0-20250523182742-eede7a881b20
 )
