@@ -13,6 +13,7 @@ import (
 
 var stdinReader = bufio.NewReader(os.Stdin)
 var stdinMu sync.Mutex
+var resolveMu sync.Mutex
 
 func ReadStdinLine() (string, error) {
 	stdinMu.Lock()
@@ -25,6 +26,8 @@ func ReadStdinLine() (string, error) {
 }
 
 func RequestResolve(hostname string) (string, error) {
+	resolveMu.Lock()
+	defer resolveMu.Unlock()
 	stdinMu.Lock()
 	fmt.Printf("RESOLVE:%s\n", hostname)
 	stdinMu.Unlock()
@@ -43,8 +46,10 @@ type StatusEmitter struct{}
 func (StatusEmitter) EmitStatus(status string)   { common.EmitStatus(status) }
 func (StatusEmitter) EmitStatusError(msg string) { common.EmitStatusError(msg) }
 
-type PCConfigurer struct{}
+type PCConfigurer struct {
+	MaxReadBuffer bool
+}
 
-func (PCConfigurer) ConfigureSettingEngine(settingEngine *webrtc.SettingEngine) {
-	settingEngine.SetNet(&common.AndroidNet{})
+func (c PCConfigurer) ConfigureSettingEngine(settingEngine *webrtc.SettingEngine) {
+	settingEngine.SetNet(&common.AndroidNet{MaxReadBuffer: c.MaxReadBuffer})
 }
